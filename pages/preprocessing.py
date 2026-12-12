@@ -99,7 +99,7 @@ if (cols_with_na):
         "Columns to treat", cols_with_na, default=cols_with_na)
     method = st.selectbox(
         "Method",
-        ["Drop rows", "Drop columns", "Mean",
+        ["Drop rows", "Mean",
             "Median", "Mode"]
     )
 
@@ -107,9 +107,6 @@ if (cols_with_na):
         try:
             if (method == "Drop rows"):
                 df = df.dropna(subset=selected).reset_index(drop=True)
-
-            elif (method == "Drop columns"):
-                df = df.drop(columns=selected)
 
             elif (method in ("Mean", "Median")):
                 numeric = [
@@ -207,7 +204,6 @@ st.divider()
 
 # ------------------------ Display Box plots ----------------------------------
 st.subheader("Box plot :")
-col = st.selectbox("Numeric column", num_cols, key="box_col")
 plot_boxplot(df[col], col)
 st.divider()
 
