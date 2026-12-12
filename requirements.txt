@@ -1,0 +1,8 @@
+streamlit>=1.40
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn
+openpyxl
+xlrd
